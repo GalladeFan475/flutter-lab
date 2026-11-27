@@ -2,7 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:lab1/components/block.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  const HomePage({
+    super.key,
+    required this.isDarkMode,
+    required this.onToggleTheme,
+  });
+
+  final bool isDarkMode;
+  final void Function() onToggleTheme;
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +21,12 @@ class HomePage extends StatelessWidget {
         ),
         backgroundColor: Colors.blue,
         title: const Text("Profile"),
+        actions: [
+          IconButton(
+            onPressed: onToggleTheme,
+            icon: Icon(isDarkMode ? Icons.light_mode : Icons.dark_mode),
+          ),
+        ],
       ),
       body: Center(
         child: Column(
@@ -52,4 +65,6 @@ class HomePage extends StatelessWidget {
       ),
     );
   }
+
+  void doSomething() {}
 }
