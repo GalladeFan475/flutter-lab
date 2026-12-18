@@ -5,11 +5,13 @@ import 'package:lab1/components/mood_selector.dart';
 class HomePage extends StatelessWidget {
   final bool isDarkMode;
   final void Function() onToggleTheme;
+  final Widget someBar;
 
   const HomePage({
     super.key,
     required this.isDarkMode,
     required this.onToggleTheme,
+    required this.someBar,
   });
 
   // Declaring a function
@@ -81,7 +83,7 @@ class HomePage extends StatelessWidget {
               const SizedBox(height: 40),
 
               const Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -107,6 +109,7 @@ class HomePage extends StatelessWidget {
           ),
         ),
       ),
+      bottomNavigationBar: someBar,
     );
   }
 }
